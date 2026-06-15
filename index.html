@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hypervast Global – Exporting Quality & Trust</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:       #0d2748;
+    --navy-mid:   #163a6b;
+    --blue:       #1a5fa8;
+    --blue-light: #2176c7;
+    --gold:       #c8922a;
+    --gold-light: #e8b245;
+    --turmeric:   #d4a017;
+    --turmeric-lt:#f5c842;
+    --turmeric-bg:rgba(212,160,23,0.12);
+    --white:      #ffffff;
+    --gray:       #6b7280;
+    --dark:       #0a1628;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'Raleway',sans-serif; color:var(--navy); background:var(--white); overflow-x:hidden; }
+
+  /* ══════════════════════════════════════════
+     INTRO SLIDER  (like nkexports.in)
+  ══════════════════════════════════════════ */
+  #intro-slider {
+    position:fixed; inset:0; z-index:9999;
+    background:#040d1a;
+    display:flex; flex-direction:column;
+    width:100vw; height:100vh;
+    overflow:hidden;
+  }
+  .slide {
+    flex:1; position:relative;
+    min-height:100vh;
+    background-size:cover; background-position:center;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+  }
+  .slide::before {
+    content:'';
+    position:absolute; inset:-18px;
+    background-size:cover;
+    background-position:center;
+    filter:blur(18px);
+    transform:scale(1.05);
+    opacity:0.7;
+    z-index:0;
+  }
+  .slide-image {
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:contain;
+    object-position:center;
+    display:block;
+    z-index:1;
+  }
+  /* Slide 1 – uses the Hypervast globe image */
+  #slide1 {
+  
+    background-image: url('./SliderHVG.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+  }
+  #slide1::before {
+    background-image:url('./SliderHVG.jpeg');
+  }
+  /* Slide 2 – uses the banner/logistics image */
+
+  .slide-overlay {
+    position:absolute; inset:0;
+    z-index:2;
+    pointer-events:none;
+    background:linear-gradient(to bottom, rgba(4,13,26,0.08) 0%, rgba(4,13,26,0.28) 100%);
+  }
+  .slide-text {
+    position:relative; z-index:2; text-align:center;
+    animation:slideUp 0.8s ease forwards;
+  }
+  @keyframes slideUp {
+    from { opacity:0; transform:translateY(30px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  .slide-word {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(3.5rem,10vw,7rem);
+    font-weight:900; color:var(--white); letter-spacing:6px;
+    text-transform:uppercase;
+    text-shadow:0 4px 30px rgba(0,0,0,0.6);
+    line-height:1;
+  }
+  .slide-line {
+    width:60px; height:3px; background:var(--gold);
+    margin:16px auto 0; border-radius:2px;
+  }
+
+  /* Middle brand bar between slides */
+  .brand-bar {
+    background:rgba(10,22,40,0.97);
+    padding:28px 20px;
+    text-align:center;
+    border-top:1px solid rgba(200,146,42,0.3);
+    border-bottom:1px solid rgba(200,146,42,0.3);
+  }
+  .brand-bar-name {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.4rem,5vw,2.2rem);
+    font-weight:700; color:var(--white); letter-spacing:4px;
+    text-transform:uppercase;
+  }
+  .brand-bar-line {
+    width:80px; height:2px; background:var(--gold);
+    margin:10px auto 10px;
+  }
+  .brand-bar-sub {
+    font-size:clamp(0.65rem,2vw,0.78rem);
+    letter-spacing:5px; text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+  }
+  .brand-bar-sub span { color:var(--gold-light); }
+
+  /* Skip / Enter button */
+  .enter-btn {
+    position:absolute; bottom:32px; left:50%; transform:translateX(-50%);
+    z-index:20;
+    background:transparent;
+    border:1.5px solid rgba(255,255,255,0.5);
+    color:rgba(255,255,255,0.85);
+    font-family:'Raleway',sans-serif;
+    font-size:0.72rem; font-weight:600; letter-spacing:3px;
+    text-transform:uppercase; padding:10px 28px; border-radius:2px;
+    cursor:pointer; transition:all 0.3s;
+  }
+  .enter-btn:hover { border-color:var(--gold); color:var(--gold-light); }
+
+  /* ══════════════════════════════════════════
+     NAV
+  ══════════════════════════════════════════ */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(13,39,72,0.97);
+    backdrop-filter:blur(12px);
+    padding:0 5%;
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+    border-bottom:1px solid rgba(200,146,42,0.3);
+  }
+  .nav-logo { display:flex; align-items:center; gap:12px; }
+  .nav-logo img {
+    height:48px; width:auto;
+    /* ── IMAGE NOTE ────────────────────────────────────────────────────
+       FILE: index.html  |  NAV LOGO img tag (line ~155 approx)
+       This uses the LOGO image: WhatsApp_Image_2026-02-27_at_10_16_57_PM.jpeg
+       Update path if uploading to a server.
+       ─────────────────────────────────────────────────────────────── */
+  }
+  .nav-logo-text { display:flex; flex-direction:column; }
+  .nav-logo-text .brand { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); letter-spacing:1px; }
+  .nav-logo-text .tagline { font-size:0.52rem; color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; }
+  .nav-links { display:flex; gap:32px; list-style:none; }
+  .nav-links a {
+    color:rgba(255,255,255,0.85); text-decoration:none;
+    font-size:0.8rem; font-weight:600; letter-spacing:1.5px;
+    text-transform:uppercase; transition:color 0.3s; position:relative;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:-4px; left:0; right:0;
+    height:2px; background:var(--gold); transform:scaleX(0); transition:transform 0.3s;
+  }
+  .nav-links a:hover { color:var(--gold-light); }
+  .nav-links a:hover::after { transform:scaleX(1); }
+  .nav-cta {
+    background:var(--gold) !important; color:var(--white) !important;
+    padding:9px 22px; border-radius:4px;
+  }
+  .nav-cta::after { display:none !important; }
+  .hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; }
+  .hamburger span { display:block; width:24px; height:2px; background:var(--white); }
+
+  /* ══════════════════════════════════════════
+     HERO
+  ══════════════════════════════════════════ */
+  #hero {
+    min-height:100vh;
+    background:linear-gradient(135deg,#0a1628 0%,#0d2748 40%,#163a6b 100%);
+    display:flex; flex-direction:column; justify-content:center;
+    padding:120px 5% 80px;
+    position:relative; overflow:hidden;
+  }
+  #hero::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse 70% 70% at 80% 50%,rgba(26,95,168,0.18),transparent);
+  }
+  #hero::after {
+    content:''; position:absolute; inset:0;
+    background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);
+    background-size:50px 50px;
+  }
+  .hero-content { position:relative; z-index:2; max-width:680px; }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:0.68rem; font-weight:700; letter-spacing:4px; text-transform:uppercase;
+    color:var(--gold-light); border:1px solid rgba(200,146,42,0.4);
+    background:rgba(200,146,42,0.1); padding:7px 16px; border-radius:20px;
+    margin-bottom:28px;
+  }
+  .hero-badge::before { content:''; width:6px; height:6px; background:var(--gold); border-radius:50%; animation:pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+  #hero h1 {
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.6rem,5vw,4.2rem);
+    font-weight:700; color:var(--white); line-height:1.1; margin-bottom:6px;
+  }
+  #hero h1 span { display:block; color:var(--turmeric-lt); font-style:italic; }
+  .hero-tagline { font-size:0.8rem; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-bottom:20px; }
+  .hero-desc { font-size:1rem; line-height:1.85; color:rgba(255,255,255,0.78); font-weight:300; margin-bottom:36px; max-width:560px; }
+  .hero-btns { display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px; }
+  .btn-primary {
+    background:var(--turmeric); color:var(--white);
+    padding:14px 32px; border-radius:4px;
+    font-size:0.82rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+    text-decoration:none; transition:all 0.3s;
+  }
+  .btn-primary:hover { background:var(--turmeric-lt); transform:translateY(-2px); box-shadow:0 8px 24px rgba(212,160,23,0.35); }
+  .btn-outline {
+    border:1.5px solid rgba(255,255,255,0.4); color:var(--white);
+    padding:13px 30px; border-radius:4px;
+    font-size:0.82rem; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+    text-decoration:none; transition:all 0.3s;
+  }
+  .btn-outline:hover { border-color:var(--gold); color:var(--gold-light); }
+  .hero-stats {
+    display:flex; gap:40px; flex-wrap:wrap;
+    position:relative; z-index:2;
+  }
+  .stat { display:flex; flex-direction:column; gap:4px; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.8rem; font-weight:700; color:var(--turmeric-lt); }
+  .stat-label { font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.45); }
+  .stat-divider { width:1px; background:rgba(255,255,255,0.15); align-self:stretch; }
+
+  /* ══════════════════════════════════════════
+     MARQUEE STRIP
+  ══════════════════════════════════════════ */
+  .marquee-strip { background:var(--turmeric); overflow:hidden; padding:12px 0; }
+  .marquee-track { display:flex; width:max-content; animation:marquee 28s linear infinite; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .marquee-item {
+    padding:0 32px; font-size:0.72rem; font-weight:700; letter-spacing:3px;
+    text-transform:uppercase; color:var(--white); white-space:nowrap;
+    display:flex; align-items:center; gap:12px;
+  }
+  .marquee-item::after { content:'◆'; font-size:0.45rem; opacity:0.65; }
+
+  /* ══════════════════════════════════════════
+     SECTION COMMON
+  ══════════════════════════════════════════ */
+  .section-label { font-size:0.68rem; font-weight:700; letter-spacing:5px; text-transform:uppercase; color:var(--turmeric); margin-bottom:10px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:700; color:var(--navy); line-height:1.2; }
+  .section-title.light { color:var(--white); }
+  .gold-divider { width:48px; height:3px; background:linear-gradient(90deg,var(--turmeric),var(--turmeric-lt)); border-radius:2px; margin:20px 0 40px; }
+
+  /* ══════════════════════════════════════════
+     ABOUT
+  ══════════════════════════════════════════ */
+  #about { padding:100px 5%; background:var(--white); }
+  .about-grid { display:grid; grid-template-columns:1.2fr 1fr; gap:70px; align-items:start; }
+  .about-text p { font-size:0.95rem; line-height:1.9; color:var(--gray); margin-bottom:18px; }
+  .about-text p strong { color:var(--navy); }
+  .about-features { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:32px; }
+  .feature-item { display:flex; align-items:center; gap:12px; padding:14px 16px; background:#f8f9fc; border-radius:6px; border-left:3px solid var(--turmeric); }
+  .feature-icon { font-size:1.2rem; flex-shrink:0; }
+  .feature-text strong { display:block; font-size:0.82rem; font-weight:700; color:var(--navy); }
+  .feature-text span { font-size:0.75rem; color:var(--gray); }
+  .about-visual { display:flex; flex-direction:column; gap:18px; }
+  .about-card {
+    background:linear-gradient(135deg,var(--navy),var(--navy-mid));
+    border-radius:10px; padding:36px 32px;
+    border-left:4px solid var(--turmeric);
+    box-shadow:0 20px 50px rgba(13,39,72,0.25);
+  }
+  .about-card-quote { font-family:'Playfair Display',serif; font-size:4rem; color:var(--turmeric); line-height:0.8; margin-bottom:10px; }
+  .about-card p { font-family:'Playfair Display',serif; font-style:italic; font-size:1.05rem; color:rgba(255,255,255,0.9); line-height:1.7; margin-bottom:20px; }
+  .about-card-name { font-size:0.75rem; letter-spacing:2px; text-transform:uppercase; color:var(--gold-light); }
+  .hq-card { background:var(--blue); color:white; padding:22px 28px; border-radius:8px; display:flex; align-items:center; gap:16px; }
+  .hq-icon { width:42px; height:42px; background:rgba(255,255,255,0.12); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .hq-icon svg { width:20px; height:20px; stroke:var(--gold-light); fill:none; stroke-width:2; }
+  .hq-label { font-size:0.65rem; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.55); margin-bottom:4px; }
+  .hq-val { font-weight:600; font-size:0.92rem; color:var(--white); }
+
+  /* ══════════════════════════════════════════
+     PRODUCTS
+  ══════════════════════════════════════════ */
+  #products { padding:100px 5%; background:#f8f9fc; }
+  .products-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:50px; flex-wrap:wrap; gap:20px; }
+  .products-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+
+  .product-card {
+    background:var(--white); border-radius:10px;
+    box-shadow:0 4px 20px rgba(0,0,0,0.07);
+    overflow:hidden; transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .product-card:hover { transform:translateY(-5px); box-shadow:0 12px 40px rgba(0,0,0,0.12); }
+
+  /* Turmeric card gets yellow top border */
+  .product-card.turmeric-card { border-top:4px solid var(--turmeric); }
+  .product-card.chilli-card { border-top:4px solid #c0392b; }
+
+  .product-card-header { padding:28px 28px 20px; display:flex; align-items:center; gap:14px; }
+  .product-card-header.turmeric-bg { background:linear-gradient(135deg,#fffbf0,#fff8e1); }
+  .product-card-header.chilli-bg { background:linear-gradient(135deg,#fff5f5,#ffe8e8); }
+
+  .product-icon {
+    width:54px; height:54px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .product-icon.yellow { background:var(--turmeric-bg); }
+  .product-icon.red { background:rgba(192,57,43,0.1); }
+  .product-icon svg { width:26px; height:26px; stroke-width:1.8; fill:none; }
+  .product-icon.yellow svg { stroke:var(--turmeric); }
+  .product-icon.red svg { stroke:#c0392b; }
+
+  .product-name { font-family:'Playfair Display',serif; font-size:1.25rem; font-weight:700; color:var(--navy); }
+  .product-subtitle { font-size:0.72rem; letter-spacing:2px; text-transform:uppercase; color:var(--gray); margin-top:3px; }
+  .product-card-body { padding:0 28px 28px; }
+  .product-desc { font-size:0.88rem; color:var(--gray); line-height:1.75; margin-bottom:24px; }
+  .product-section-title { font-size:0.68rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--turmeric); margin-bottom:14px; }
+  .product-card.chilli-card .product-section-title { color:#c0392b; }
+  .spec-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:24px; }
+  .spec-item { background:#f8f9fc; padding:12px 14px; border-radius:6px; }
+  .spec-label { font-size:0.65rem; color:var(--gray); margin-bottom:4px; text-transform:uppercase; letter-spacing:1px; }
+  .spec-value { font-size:0.88rem; font-weight:700; color:var(--navy); }
+  .varieties-list { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+  .variety-tag {
+    font-size:0.72rem; font-weight:600; padding:5px 12px; border-radius:20px;
+    border:1px solid rgba(212,160,23,0.4); color:var(--navy);
+    background:var(--turmeric-bg);
+  }
+  .product-card.chilli-card .variety-tag { border-color:rgba(192,57,43,0.3); background:rgba(192,57,43,0.07); }
+  .uses-list { display:flex; flex-wrap:wrap; gap:8px; }
+  .use-tag { font-size:0.7rem; padding:4px 10px; border-radius:4px; background:#f1f5f9; color:var(--gray); }
+
+  /* ══════════════════════════════════════════
+     WHY US
+  ══════════════════════════════════════════ */
+  #why { padding:100px 5%; background:var(--white); }
+  .why-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .why-card { padding:32px 26px; border-radius:8px; border:1px solid #e8edf4; transition:all 0.3s; }
+  .why-card:hover { border-color:var(--turmeric); transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+  .why-icon { width:48px; height:48px; background:var(--turmeric-bg); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:18px; }
+  .why-icon svg { width:22px; height:22px; stroke:var(--turmeric); fill:none; stroke-width:2; }
+  .why-title { font-size:0.95rem; font-weight:700; color:var(--navy); margin-bottom:8px; }
+  .why-desc { font-size:0.84rem; color:var(--gray); line-height:1.75; }
+
+  /* ══════════════════════════════════════════
+     MISSION & VISION
+  ══════════════════════════════════════════ */
+  #mission { padding:100px 5%; background:linear-gradient(135deg,var(--dark),var(--navy)); }
+  .mv-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; margin-top:0; }
+  .mv-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:10px; padding:38px 34px; }
+  .mv-card-icon { width:50px; height:50px; background:rgba(212,160,23,0.15); border-radius:8px; display:flex; align-items:center; justify-content:center; margin-bottom:20px; }
+  .mv-card-icon svg { width:24px; height:24px; stroke:var(--turmeric-lt); fill:none; stroke-width:2; }
+  .mv-card-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--white); margin-bottom:18px; }
+  .mv-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .mv-list li { display:flex; gap:10px; font-size:0.88rem; color:rgba(255,255,255,0.75); line-height:1.65; }
+  .mv-list li::before { content:''; width:5px; height:5px; background:var(--turmeric); border-radius:50%; flex-shrink:0; margin-top:7px; }
+  .mv-vision-text { font-family:'Playfair Display',serif; font-style:italic; font-size:1rem; color:rgba(255,255,255,0.85); line-height:1.8; }
+
+  /* ══════════════════════════════════════════
+     CONTACT
+  ══════════════════════════════════════════ */
+  #contact { padding:100px 5%; background:#f8f9fc; }
+  .contact-grid { display:grid; grid-template-columns:1fr 1.5fr; gap:60px; align-items:start; }
+  .contact-info h3 { font-family:'Playfair Display',serif; font-size:1.4rem; font-weight:700; color:var(--navy); margin-bottom:10px; }
+  .contact-info .sub { color:var(--gray); font-size:0.9rem; line-height:1.8; margin-bottom:32px; }
+  .contact-detail { display:flex; gap:14px; align-items:flex-start; margin-bottom:22px; }
+  .contact-detail-icon { width:40px; height:40px; background:var(--turmeric-bg); border:1px solid rgba(212,160,23,0.3); border-radius:8px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .contact-detail-icon svg { width:18px; height:18px; stroke:var(--turmeric); fill:none; stroke-width:2; }
+  .contact-detail-text strong { display:block; font-size:0.72rem; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); margin-bottom:3px; }
+  .contact-detail-text span { font-size:0.88rem; color:var(--gray); line-height:1.6; }
+
+  .contact-form { background:var(--white); border-radius:10px; padding:38px 36px; box-shadow:0 4px 24px rgba(0,0,0,0.07); }
+  .contact-form h3 { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:700; color:var(--navy); margin-bottom:6px; }
+  .contact-form .sub2 { color:var(--gray); font-size:0.84rem; margin-bottom:26px; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .form-group { margin-bottom:18px; }
+  .form-group label { display:block; font-size:0.7rem; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--navy); margin-bottom:7px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width:100%; padding:11px 14px;
+    border:1.5px solid #dde1ea; border-radius:6px;
+    font-family:'Raleway',sans-serif; font-size:0.88rem; color:var(--navy);
+    background:var(--white); transition:border-color 0.3s;
+    outline:none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--turmeric); }
+  .form-group textarea { resize:vertical; min-height:120px; }
+  .form-submit {
+    width:100%; padding:14px; border:none; border-radius:6px;
+    background:var(--turmeric); color:var(--white);
+    font-family:'Raleway',sans-serif; font-size:0.85rem; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase; cursor:pointer;
+    transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .form-actions { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .whatsapp-submit {
+    width:100%; padding:14px; border:none; border-radius:6px;
+    background:#25d366; color:var(--white);
+    font-family:'Raleway',sans-serif; font-size:0.85rem; font-weight:700;
+    letter-spacing:2px; text-transform:uppercase; cursor:pointer;
+    transition:all 0.3s; display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .form-submit:hover { background:var(--turmeric-lt); transform:translateY(-1px); box-shadow:0 6px 20px rgba(212,160,23,0.35); }
+  .whatsapp-submit:hover { background:#1ebc59; transform:translateY(-1px); box-shadow:0 6px 20px rgba(37,211,102,0.3); }
+  .form-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+  .form-submit svg, .whatsapp-submit svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.5; }
+
+  /* Toast */
+  .toast {
+    position:fixed; bottom:28px; right:28px; z-index:9999;
+    padding:14px 22px; border-radius:6px;
+    font-size:0.85rem; font-weight:600;
+    display:none; align-items:center; gap:10px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+  }
+  .toast.success { background:#ecfdf5; color:#065f46; border:1px solid #6ee7b7; display:flex; }
+  .toast.error   { background:#fef2f2; color:#991b1b; border:1px solid #fca5a5; display:flex; }
+  .toast svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2.5; flex-shrink:0; }
+
+  /* ══════════════════════════════════════════
+     FOOTER
+  ══════════════════════════════════════════ */
+  footer { background:var(--dark); padding:70px 5% 0; }
+  .footer-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:50px; padding-bottom:50px; border-bottom:1px solid rgba(255,255,255,0.08); }
+  .footer-logo-row { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+  .footer-logo-row img { height:44px; width:auto; }
+  .footer-logo-text { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--white); letter-spacing:1px; }
+  .footer-logo-sub { font-size:0.52rem; color:var(--gold-light); letter-spacing:3px; text-transform:uppercase; }
+  .footer-brand p { font-size:0.84rem; color:rgba(255,255,255,0.45); line-height:1.8; margin-top:10px; }
+  .footer-col h4 { font-size:0.7rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:18px; }
+  .footer-col ul { list-style:none; display:flex; flex-direction:column; gap:9px; }
+  .footer-col ul a { color:rgba(255,255,255,0.55); text-decoration:none; font-size:0.85rem; transition:color 0.25s; }
+  .footer-col ul a:hover { color:var(--gold-light); }
+  .footer-bottom { padding:22px 0; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  .footer-bottom span { font-size:0.78rem; color:rgba(255,255,255,0.3); }
+
+  /* ══════════════════════════════════════════
+     RESPONSIVE
+  ══════════════════════════════════════════ */
+  @media(max-width:960px) {
+    .about-grid,.contact-grid,.mv-grid { grid-template-columns:1fr; }
+    .products-grid { grid-template-columns:1fr; }
+    .why-grid { grid-template-columns:1fr 1fr; }
+    .footer-grid { grid-template-columns:1fr 1fr; }
+  }
+  @media(max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:fixed; top:72px; left:0; right:0; background:rgba(13,39,72,0.99); padding:24px 5%; gap:18px; border-bottom:1px solid rgba(200,146,42,0.3); }
+    .nav-links.open { display:flex; }
+    .hamburger { display:flex; }
+    .form-row { grid-template-columns:1fr; }
+    .form-actions { grid-template-columns:1fr; }
+    .why-grid { grid-template-columns:1fr; }
+    .hero-stats { flex-direction:column; gap:20px; }
+    .stat-divider { display:none; }
+    .about-features { grid-template-columns:1fr; }
+  }
+  @media(max-width:480px) {
+    .footer-grid { grid-template-columns:1fr; }
+    .contact-form { padding:24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════
+     INTRO SLIDER  (nkexports-style: full screen slides first)
+════════════════════════════════════════════════════════════ -->
+<div id="intro-slider">
+
+  <!-- SLIDE 1: GLOBAL -->
+  <div class="slide" id="slide1">
+    <img class="slide-image" src="./SliderHVG.jpeg" alt="Hypervast Global export slider">
+    <div class="slide-overlay"></div>
+
+  </div>
+
+
+
+
+  <!-- Enter button -->
+  <button class="enter-btn" id="enterBtn">ENTER SITE ↓</button>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN WEBSITE (hidden until slider dismissed)
+════════════════════════════════════════════════════════════ -->
+<div id="main-site" style="display:none">
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <!-- LOGO IMAGE
+         FILE: index.html  |  This <img> tag
+         src currently uses the uploaded filename. Update path when hosting.
+         Image: WhatsApp_Image_2026-02-27_at_10_16_57_PM.jpeg (the blue truck+ship+globe logo) -->
+    <img src="LogoHVG.jpeg" alt="Hypervast Global Logo">
+    <div class="nav-logo-text">
+      <span class="brand">HYPERVAST GLOBAL</span>
+      <span class="tagline">Exporting Quality & Trust</span>
+    </div>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">India's Trusted Export Partner</div>
+    <h1>Exporting India's<span>Finest to the World</span></h1>
+    <p class="hero-tagline">Exporting Quality & Trust</p>
+    <p class="hero-desc">We bridge the gap between India's agricultural excellence and the global marketplace — with precision logistics, verified sourcing, and an unwavering commitment to transparency.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products ↓</a>
+      <a href="#contact" class="btn-outline">Get a Quote</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Export Grade</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">Lab</span>
+      <span class="stat-label">Certified Quality</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">Pan</span>
+      <span class="stat-label">India Sourcing</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="marquee-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Premium Turmeric</span>
+    <span class="marquee-item">Dried Red Chilli</span>
+    <span class="marquee-item">Salem Variety</span>
+    <span class="marquee-item">Erode Variety</span>
+    <span class="marquee-item">Teja Chilli</span>
+    <span class="marquee-item">Byadgi Chilli</span>
+    <span class="marquee-item">Export Grade</span>
+    <span class="marquee-item">Lab Certified</span>
+    <span class="marquee-item">Custom Packaging</span>
+    <span class="marquee-item">Private Label</span>
+    <span class="marquee-item">Premium Turmeric</span>
+    <span class="marquee-item">Dried Red Chilli</span>
+    <span class="marquee-item">Salem Variety</span>
+    <span class="marquee-item">Erode Variety</span>
+    <span class="marquee-item">Teja Chilli</span>
+    <span class="marquee-item">Byadgi Chilli</span>
+    <span class="marquee-item">Export Grade</span>
+    <span class="marquee-item">Lab Certified</span>
+    <span class="marquee-item">Custom Packaging</span>
+    <span class="marquee-item">Private Label</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who We Are</div>
+  <h2 class="section-title">Transparency Is Our<br>Primary Currency</h2>
+  <div class="gold-divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>At Hypervast Global, we believe that international trade is built on more than just cargo — it is built on the <strong>certainty of expectations met</strong>. We operate as your strategic on-ground partner, bridging the gap between regional production excellence and the rigorous demands of the global market.</p>
+      <p>We don't just move products; we manage our reputation. By integrating a vast, vetted sourcing network with an obsession for logistical precision, we eliminate the traditional friction of cross-border procurement.</p>
+      <p>In an industry often clouded by uncertainty, <strong>transparency is our primary currency</strong>, ensuring that every transaction is backed by data, integrity, and an unwavering commitment to your bottom line.</p>
+      <div class="about-features">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Origin Sourcing</strong>
+            <span>Direct from verified farms</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Lab Tested</strong>
+            <span>Full quality reports</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Custom Packaging</strong>
+            <span>Per buyer spec</span>
+          </div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d4a017" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div class="feature-text">
+            <strong>Smooth Logistics</strong>
+            <span>End-to-end execution</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-card">
+        <div class="about-card-quote">"</div>
+        <p>We deliver agricultural authenticity with corporate-level export discipline. Every shipment is a statement of trust.</p>
+        <div class="about-card-name">— V Hurshavardhan, Founder · Hypervast Global</div>
+      </div>
+      <div class="hq-card">
+        <div class="hq-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <div class="hq-label">Headquarters</div>
+          <div class="hq-val">Rajapalayam, Tamil Nadu, India</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header">
+    <div>
+      <div class="section-label">Our Products</div>
+      <h2 class="section-title">Premium Export-Grade<br>Agro Products</h2>
+      <div class="gold-divider"></div>
+    </div>
+    <p style="max-width:280px;text-align:right;color:var(--gray);font-size:0.9rem;line-height:1.7">All products cleaned, graded, moisture-controlled, and export-compliant. Lab reports available on request.</p>
+  </div>
+
+  <div class="products-grid">
+
+    <!-- TURMERIC CARD -->
+    <div class="product-card turmeric-card">
+      <div class="product-card-header turmeric-bg">
+        <div class="product-icon yellow">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <div class="product-name">Turmeric</div>
+          <div class="product-subtitle">Premium Export-Grade</div>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <p class="product-desc">High-quality turmeric sourced from established agricultural regions, processed and graded to meet international standards for purity, color, and curcumin content.</p>
+        <div class="product-section-title">Key Specifications</div>
+        <div class="spec-grid">
+          <div class="spec-item"><div class="spec-label">Curcumin Content</div><div class="spec-value">2% – 5%+</div></div>
+          <div class="spec-item"><div class="spec-label">Moisture</div><div class="spec-value">≤ 10%</div></div>
+          <div class="spec-item"><div class="spec-label">Admixture</div><div class="spec-value">≤ 1%</div></div>
+          <div class="spec-item"><div class="spec-label">Foreign Matter</div><div class="spec-value">Nil to Minimal</div></div>
+        </div>
+        <div class="product-section-title">Available Varieties</div>
+        <div class="varieties-list">
+          <span class="variety-tag">Salem</span>
+          <span class="variety-tag">Erode</span>
+          <span class="variety-tag">Rajapuri</span>
+          <span class="variety-tag">Sangli</span>
+          <span class="variety-tag">Nizamabad</span>
+          <span class="variety-tag">Alleppey Finger</span>
+        </div>
+        <div class="product-section-title">Applications</div>
+        <div class="uses-list">
+          <span class="use-tag">Food Industry</span>
+          <span class="use-tag">Spice Blending</span>
+          <span class="use-tag">Nutraceuticals</span>
+          <span class="use-tag">Cosmetics</span>
+          <span class="use-tag">Food Colorant</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHILLI CARD -->
+    <div class="product-card chilli-card">
+      <div class="product-card-header chilli-bg">
+        <div class="product-icon red">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/></svg>
+        </div>
+        <div>
+          <div class="product-name">Dried Red Chilli</div>
+          <div class="product-subtitle" style="color:#c0392b">Export-Grade</div>
+        </div>
+      </div>
+      <div class="product-card-body">
+        <p class="product-desc">Premium dried chillies known for vibrant color, strong pungency, and consistent quality. Our grading processes ensure uniformity suitable for global markets.</p>
+        <div class="product-section-title" style="color:#c0392b">Key Specifications</div>
+        <div class="spec-grid">
+          <div class="spec-item"><div class="spec-label">Moisture</div><div class="spec-value">≤ 10%</div></div>
+          <div class="spec-item"><div class="spec-label">Color Value (ASTA)</div><div class="spec-value">As required</div></div>
+          <div class="spec-item"><div class="spec-label">Foreign Matter</div><div class="spec-value">Minimal</div></div>
+          <div class="spec-item"><div class="spec-label">Stalk</div><div class="spec-value">With / Without</div></div>
+        </div>
+        <div class="product-section-title" style="color:#c0392b">Available Varieties</div>
+        <div class="varieties-list">
+          <span class="variety-tag">Sannam (S4/S17)</span>
+          <span class="variety-tag">Teja (High Pungency)</span>
+          <span class="variety-tag">Byadgi (High Color)</span>
+          <span class="variety-tag">334 Guntur</span>
+          <span class="variety-tag">Wrinkle Type</span>
+          <span class="variety-tag">Non-Wrinkle</span>
+        </div>
+        <div class="product-section-title" style="color:#c0392b">Applications</div>
+        <div class="uses-list">
+          <span class="use-tag">Spice Mfg</span>
+          <span class="use-tag">Food Processing</span>
+          <span class="use-tag">Pickle & Sauce</span>
+          <span class="use-tag">Oleoresin</span>
+          <span class="use-tag">Retail Packaging</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-label">Our Advantage</div>
+  <h2 class="section-title">Why Choose Hypervast Global</h2>
+  <div class="gold-divider"></div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="why-title">Strong Origin Sourcing</div>
+      <p class="why-desc">Direct partnerships with established agricultural regions across India, ensuring quality at the source before it reaches you.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><polyline points="22 11.08 12 2 2 11.08"/><polyline points="22 11.08 22 21 16 21 16 15 8 15 8 21 2 21 2 11.08"/></svg></div>
+      <div class="why-title">Consistent Batch Quality</div>
+      <p class="why-desc">Rigorous grading and moisture control processes ensure uniform quality across every single batch shipped.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+      <div class="why-title">Flexible Customization</div>
+      <p class="why-desc">Private label, custom packaging, specific grades — we adapt to your exact market and buyer requirements.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+      <div class="why-title">Transparent Documentation</div>
+      <p class="why-desc">Full lab reports, certificates of origin, and export documents provided with every consignment.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div class="why-title">Reliable Shipment Execution</div>
+      <p class="why-desc">Strong freight network and logistics partners ensure your cargo arrives safely and on time, every time.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="why-title">Ethical Business Practices</div>
+      <p class="why-desc">Fair pricing, honest communication, and long-term relationship orientation — our reputation is our currency.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION & VISION -->
+<section id="mission">
+  <div class="section-label" style="color:var(--turmeric-lt)">Our Direction</div>
+  <h2 class="section-title light">Mission &amp; Vision</h2>
+  <div class="gold-divider"></div>
+  <div class="mv-grid">
+    <div class="mv-card">
+      <div class="mv-card-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+      </div>
+      <div class="mv-card-title">Our Mission</div>
+      <ul class="mv-list">
+        <li>Export high-quality agro and non-perishable products that meet international standards.</li>
+        <li>Source responsibly from farmers and manufacturers, ensuring fair value and consistent quality.</li>
+        <li>Deliver timely shipments with accurate documentation and smooth logistics.</li>
+        <li>Build lasting trust with global buyers through ethical and transparent business practices.</li>
+      </ul>
+    </div>
+    <div class="mv-card">
+      <div class="mv-card-icon">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </div>
+      <div class="mv-card-title">Our Vision</div>
+      <p class="mv-vision-text">"To become a trusted global export partner, connecting quality products from India to international markets through reliability, transparency, and long-term relationships."</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Get In Touch</div>
+  <h2 class="section-title">Start a Conversation</h2>
+  <div class="gold-divider"></div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Reach Out to Us</h3>
+      <p class="sub">Whether you're a new buyer or an existing partner — our team is ready to assist with sourcing, pricing, and logistics.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <strong>Founder</strong>
+          <span>V Hurshavardhan</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <strong>Address</strong>
+          <span>164 A1, Madasamy Kovil Street<br>Rajapalayam, Virudhunagar District<br>Tamil Nadu – 626 117</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6.06 6.06l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <strong>Phone</strong>
+          <span><a href="tel:+919342588513" style="color:inherit;text-decoration:none">+91 93425 88513</a></span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span><a href="mailto:hypervastglobal@gmail.com" style="color:inherit;text-decoration:none">hypervastglobal@gmail.com</a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <p class="sub2">Fill in the details below — we'll respond within 24 hours.</p>
+      <form id="enquiryForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="f-name" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" id="f-company" placeholder="Company Ltd.">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="f-email" placeholder="you@company.com">
+          </div>
+          <div class="form-group">
+            <label>Phone / WhatsApp</label>
+            <input type="tel" id="f-phone" placeholder="+1 234 567 8900">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Country</label>
+            <input type="text" id="f-country" placeholder="UAE, USA, UK...">
+          </div>
+          <div class="form-group">
+            <label>Destination Port</label>
+            <input type="text" id="f-port" placeholder="Dubai, Rotterdam...">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Product Interest *</label>
+          <select id="f-product" required>
+            <option value="">Select Product</option>
+            <option>Turmeric – Whole Fingers</option>
+            <option>Turmeric – Polished Bulbs</option>
+            <option>Turmeric Powder</option>
+            <option>Dried Red Chilli – Sannam</option>
+            <option>Dried Red Chilli – Teja</option>
+            <option>Dried Red Chilli – Byadgi</option>
+            <option>Multiple Products</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message / Requirements</label>
+          <textarea id="f-message" placeholder="Quantity, packaging preference, destination port, etc."></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="form-submit" id="submitBtn">
+            Send by Email
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+          <button type="button" class="whatsapp-submit" id="whatsappBtn">
+            Send WhatsApp
+            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-1.9 5.3A8.5 8.5 0 0 1 12 20.5a8.38 8.38 0 0 1-4.1-1.05L3 21l1.6-4.65A8.42 8.42 0 0 1 3.5 12 8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.4 2.2 2.3 4 4.5 4.5l1.3-1.3 2 1c-.4 1.4-1.6 2.3-3 2.3-3.3 0-6.8-3.5-6.8-6.8 0-1.4.9-2.6 2.3-3l1 2L9 9.5z"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo-row">
+        <!-- LOGO in footer – same image as nav -->
+        <img src="LogoHVG.jpeg" alt="Hypervast Global">
+        <div>
+          <div class="footer-logo-text">HYPERVAST GLOBAL</div>
+          <div class="footer-logo-sub">Exporting Quality & Trust</div>
+        </div>
+      </div>
+      <p>A trusted Indian export partner delivering premium agro products — turmeric, dried chilli, and more — to global markets with transparency, precision, and integrity.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#products">Our Products</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#mission">Mission & Vision</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Our Products</h4>
+      <ul>
+        <li><a href="#products">Premium Turmeric</a></li>
+        <li><a href="#products">Dried Red Chilli</a></li>
+        <li><a href="#contact">Request a Quote</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Hypervast Global. All rights reserved.</span>
+    <span>Rajapalayam, Tamil Nadu &nbsp;|&nbsp; hypervastglobal@gmail.com &nbsp;|&nbsp; +91 93425 88513</span>
+  </div>
+</footer>
+
+</div><!-- /main-site -->
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+  <svg id="toast-icon" viewBox="0 0 24 24"></svg>
+  <span id="toast-msg"></span>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════════════
+   INTRO SLIDER – dismiss on click or auto after 5s
+═══════════════════════════════════════════════════ */
+function showSite() {
+  const slider = document.getElementById('intro-slider');
+  const site   = document.getElementById('main-site');
+  slider.style.transition = 'opacity 0.6s ease';
+  slider.style.opacity = '0';
+  setTimeout(() => {
+    slider.style.display = 'none';
+    site.style.display = 'block';
+    document.body.style.overflow = '';
+  }, 600);
+}
+document.getElementById('enterBtn').addEventListener('click', showSite);
+// Auto-dismiss after 5 seconds
+setTimeout(showSite, 5000);
+document.body.style.overflow = 'hidden';
+
+/* ═══════════════════════════════════════════════════
+   NAV – hamburger + scroll shadow
+═══════════════════════════════════════════════════ */
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+});
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (nav) nav.style.boxShadow = window.scrollY > 50 ? '0 4px 20px rgba(0,0,0,0.3)' : 'none';
+}, {passive:true});
+
+/* ═══════════════════════════════════════════════════
+   SCROLL ANIMATIONS
+═══════════════════════════════════════════════════ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.product-card,.why-card,.mv-card,.contact-detail,.about-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+
+/* ═══════════════════════════════════════════════════
+   TOAST HELPER
+═══════════════════════════════════════════════════ */
+function showToast(type, msg) {
+  const t = document.getElementById('toast');
+  const icon = document.getElementById('toast-icon');
+  const msgEl = document.getElementById('toast-msg');
+  t.className = 'toast ' + type;
+  msgEl.textContent = msg;
+  icon.innerHTML = type === 'success'
+    ? '<polyline points="20 6 9 17 4 12"/>'
+    : '<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>';
+  t.style.display = 'flex';
+  setTimeout(() => { t.style.display = 'none'; }, 5000);
+}
+
+/* ═══════════════════════════════════════════════════
+   CONTACT FORM – sends to /api/enquiry (server.js)
+═══════════════════════════════════════════════════ */
+function getEnquiryData() {
+  return {
+    name:    document.getElementById('f-name').value.trim(),
+    company: document.getElementById('f-company').value.trim(),
+    email:   document.getElementById('f-email').value.trim(),
+    phone:   document.getElementById('f-phone').value.trim(),
+    country: document.getElementById('f-country').value.trim(),
+    port:    document.getElementById('f-port').value.trim(),
+    product: document.getElementById('f-product').value,
+    message: document.getElementById('f-message').value.trim(),
+  };
+}
+
+function validateEnquiryData(data, mode = 'email') {
+  if (!data.name || !data.product) {
+    showToast('error', 'Please fill in Name and Product.');
+    return false;
+  }
+
+  if (mode === 'email' && !data.email) {
+    showToast('error', 'Please fill in Email to send by email.');
+    return false;
+  }
+
+  return true;
+}
+
+document.getElementById('enquiryForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+
+  const data = getEnquiryData();
+  if (!validateEnquiryData(data, 'email')) return;
+
+  btn.disabled = true;
+  btn.innerHTML = 'Sending... <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>';
+
+  try {
+    const isLocalPreview =
+      location.protocol === 'file:' ||
+      (['localhost', '127.0.0.1'].includes(location.hostname) && location.port !== '3000');
+    const enquiryApi = isLocalPreview ? 'http://localhost:3000/api/enquiry' : '/api/enquiry';
+
+    const res = await fetch(enquiryApi, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    if (res.ok && result.success) {
+      showToast('success', 'Enquiry sent! We will respond within 24 hours.');
+      document.getElementById('enquiryForm').reset();
+    } else {
+      showToast('error', result.message || 'Something went wrong. Email us directly.');
+    }
+  } catch {
+    showToast('error', 'Network error. Please email hypervastglobal@gmail.com directly.');
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = 'Send by Email <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+});
+
+document.getElementById('whatsappBtn').addEventListener('click', () => {
+  const data = getEnquiryData();
+  if (!validateEnquiryData(data, 'whatsapp')) return;
+
+  const message = [
+    'New Enquiry - Hypervast Global',
+    '',
+    `Name: ${data.name}`,
+    `Company: ${data.company || '-'}`,
+    `Email: ${data.email}`,
+    `Phone / WhatsApp: ${data.phone || '-'}`,
+    `Country: ${data.country || '-'}`,
+    `Destination Port: ${data.port || '-'}`,
+    `Product Interest: ${data.product}`,
+    `Message / Requirements: ${data.message || '-'}`
+  ].join('\n');
+
+  window.open(`https://wa.me/919342588513?text=${encodeURIComponent(message)}`, '_blank');
+});
+</script>
+
+</body>
+</html>
